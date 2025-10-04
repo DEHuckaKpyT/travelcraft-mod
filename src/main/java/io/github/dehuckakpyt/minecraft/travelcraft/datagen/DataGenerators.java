@@ -5,7 +5,8 @@ import net.minecraftforge.data.event.GatherDataEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import static io.github.dehuckakpyt.minecraft.travelcraft.Travelcraft_old.MOD_ID;
+import static io.github.dehuckakpyt.minecraft.travelcraft.Travelcraft.MOD_ID;
+
 
 /**
  * @author Denis Matytsin

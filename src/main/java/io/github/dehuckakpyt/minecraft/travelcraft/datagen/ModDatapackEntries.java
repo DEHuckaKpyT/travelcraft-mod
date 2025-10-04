@@ -9,7 +9,8 @@ import net.minecraftforge.common.data.DatapackBuiltinEntriesProvider;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 
-import static io.github.dehuckakpyt.minecraft.travelcraft.Travelcraft_old.MOD_ID;
+import static io.github.dehuckakpyt.minecraft.travelcraft.Travelcraft.MOD_ID;
+
 
 /**
  * @author Denis Matytsin

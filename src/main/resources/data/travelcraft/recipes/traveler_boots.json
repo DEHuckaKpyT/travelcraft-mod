@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L L",
+    "G G",
+    "E E"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:dirt"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "id": "travelcraft:traveler_boots",
+    "count": 1
+  }
+}

@@ -2,11 +2,13 @@ package io.github.dehuckakpyt.minecraft.travelcraft;
 
 
 import io.github.dehuckakpyt.minecraft.travelcraft.enchantment.ModEnchantments;
+import io.github.dehuckakpyt.minecraft.travelcraft.item.ModItems;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -29,6 +31,7 @@ public class Travelcraft {
     public Travelcraft(FMLJavaModLoadingContext context) {
         IEventBus bus = context.getModEventBus();
 
+        ModItems.register(bus);
         ModEnchantments.register(bus);
 
         MinecraftForge.EVENT_BUS.addListener(this::onPlayerTick);
@@ -37,8 +40,9 @@ public class Travelcraft {
     private void onPlayerTick(TickEvent.PlayerTickEvent event) {
         Player player = event.player;
 
+        ItemStack boots = player.getInventory().getArmor(EquipmentSlot.FEET.getIndex());
         // Уровень зачарования из ботинок
-        int level = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.TRAVELER_BLESSING.get(), player.getInventory().getArmor(0));
+        int level = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.TRAVELER_BLESSING.get(), player.getInventory().getArmor(EquipmentSlot.FEET.getIndex()));
 
         var movementAttr = player.getAttribute(Attributes.MOVEMENT_SPEED);
         if (movementAttr == null) return;
@@ -49,12 +53,15 @@ public class Travelcraft {
 
         // В воде или лаве
         boolean inWater = player.isInWater() || player.isInLava();
+        boolean travelerBootsEquipped = !boots.isEmpty() && boots.getItem() == ModItems.TRAVELER_BOOTS.get();
+        boolean travelerBlessingEquipped = level > 0;
 
         var movementAttrModifier = movementAttr.getModifier(TRAVELER_SPEED_UUID);
         var jumpAttrModifier = jumpAttr.getModifier(TRAVELER_JUMP_UUID);
         var stepHeightAttrModifier = stepHeightAttr.getModifier(TRAVELER_STEP_HEIGHT_UUID);
 
-        if (level < 1 || inWater) {
+        // Если (нет зачара и не обуты ботинки) или находится в воде
+        if ((!travelerBlessingEquipped && !travelerBootsEquipped) || inWater) {
             if (movementAttrModifier != null) movementAttr.removeModifier(movementAttrModifier);
             if (jumpAttrModifier != null) jumpAttr.removeModifier(jumpAttrModifier);
             if (stepHeightAttrModifier != null) stepHeightAttr.removeModifier(stepHeightAttrModifier);
@@ -80,15 +87,15 @@ public class Travelcraft {
         jumpAttr.addTransientModifier(new AttributeModifier(
                 TRAVELER_JUMP_UUID,
                 "Traveler’s Blessing Jump",
-                0.32, // x3 к высоте прыжка (обычное значение 0.42)
+                0.32, // x3 к высоте прыжка (обычное значение 0.42) (хз почему так)
                 AttributeModifier.Operation.ADD_VALUE
         ));
 
-        //  
+        // Зашагивание на один блок автоматически
         stepHeightAttr.addTransientModifier(new AttributeModifier(
                 TRAVELER_STEP_HEIGHT_UUID,
                 "Traveler’s Blessing Step Height",
-                0.5, // 
+                0.5, // по умолчанию 0.6, в сумме получится 1.1
                 AttributeModifier.Operation.ADD_VALUE
         ));
     }
