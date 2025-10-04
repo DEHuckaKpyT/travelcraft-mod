@@ -6,6 +6,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -23,6 +24,7 @@ public class Travelcraft {
 
     private static final UUID TRAVELER_SPEED_UUID = UUID.fromString("7a6b1e9b-34f0-4de0-9c2e-87f1b60f6f15");
     private static final UUID TRAVELER_JUMP_UUID = UUID.fromString("3c92d72f-8ad5-4984-8a91-db03117b0797");
+    private static final UUID TRAVELER_STEP_HEIGHT_UUID = UUID.fromString("f731da4a-7f15-4d74-902a-4c62715d7340");
 
     public Travelcraft(FMLJavaModLoadingContext context) {
         IEventBus bus = context.getModEventBus();
@@ -42,16 +44,20 @@ public class Travelcraft {
         if (movementAttr == null) return;
         var jumpAttr = player.getAttribute(Attributes.JUMP_STRENGTH);
         if (jumpAttr == null) return;
+        var stepHeightAttr = player.getAttribute(Attributes.STEP_HEIGHT);
+        if (stepHeightAttr == null) return;
 
         // В воде или лаве
         boolean inWater = player.isInWater() || player.isInLava();
 
         var movementAttrModifier = movementAttr.getModifier(TRAVELER_SPEED_UUID);
-        AttributeModifier jumpAttrModifier = jumpAttr.getModifier(TRAVELER_JUMP_UUID);
+        var jumpAttrModifier = jumpAttr.getModifier(TRAVELER_JUMP_UUID);
+        var stepHeightAttrModifier = stepHeightAttr.getModifier(TRAVELER_STEP_HEIGHT_UUID);
 
         if (level < 1 || inWater) {
             if (movementAttrModifier != null) movementAttr.removeModifier(movementAttrModifier);
             if (jumpAttrModifier != null) jumpAttr.removeModifier(jumpAttrModifier);
+            if (stepHeightAttrModifier != null) stepHeightAttr.removeModifier(stepHeightAttrModifier);
 
             return;
         }
@@ -64,8 +70,8 @@ public class Travelcraft {
         // Бонус к скорости
         AttributeModifier modifier = new AttributeModifier(
                 TRAVELER_SPEED_UUID,
-                "Traveler’s Blessing",
-                0.2, // +20% скорости
+                "Traveler’s Blessing Speed",
+                0.3, // +30% скорости
                 AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
         );
         movementAttr.addTransientModifier(modifier);
@@ -75,6 +81,14 @@ public class Travelcraft {
                 TRAVELER_JUMP_UUID,
                 "Traveler’s Blessing Jump",
                 0.32, // x3 к высоте прыжка (обычное значение 0.42)
+                AttributeModifier.Operation.ADD_VALUE
+        ));
+
+        //  
+        stepHeightAttr.addTransientModifier(new AttributeModifier(
+                TRAVELER_STEP_HEIGHT_UUID,
+                "Traveler’s Blessing Step Height",
+                0.5, // 
                 AttributeModifier.Operation.ADD_VALUE
         ));
     }
