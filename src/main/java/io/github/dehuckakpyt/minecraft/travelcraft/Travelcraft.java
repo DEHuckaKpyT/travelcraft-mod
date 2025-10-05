@@ -28,8 +28,10 @@ public class Travelcraft {
     private static final UUID TRAVELER_JUMP_UUID = UUID.fromString("3c92d72f-8ad5-4984-8a91-db03117b0797");
     private static final UUID TRAVELER_STEP_HEIGHT_UUID = UUID.fromString("f731da4a-7f15-4d74-902a-4c62715d7340");
 
-    public Travelcraft(FMLJavaModLoadingContext context) {
-        IEventBus bus = context.getModEventBus();
+    //    public Travelcraft(FMLJavaModLoadingContext context) { // для forge 5.2.0
+    public Travelcraft() {
+//        IEventBus bus = context.getModEventBus(); // для forge 5.2.0
+        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 
         ModItems.register(bus);
         ModEnchantments.register(bus);
