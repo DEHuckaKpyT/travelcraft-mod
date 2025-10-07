@@ -1,23 +1,20 @@
 {
   "type": "minecraft:crafting_shaped",
   "pattern": [
-    "L L",
-    "G G",
-    "E E"
+    "DDD",
+    "DBD",
+    "DDD"
   ],
   "key": {
-    "E": {
+    "B": {
+      "item": "minecraft:leather_boots"
+    },
+    "D": {
       "item": "minecraft:dirt"
-    },
-    "G": {
-      "item": "minecraft:gold_ingot"
-    },
-    "L": {
-      "item": "minecraft:leather"
     }
   },
   "result": {
-    "id": "travelcraft:traveler_boots",
+    "item": "travelcraft:traveler_boots",
     "count": 1
   }
 }
